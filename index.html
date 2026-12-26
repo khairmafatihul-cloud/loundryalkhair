@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alkhair Laundry — Perawatan Pakaian & Aksesori Elegan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Elegan) & Plus Jakarta Sans (Modern/Bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fbf8f1',
+                            100: '#f5eedc',
+                            200: '#ead9b3',
+                            300: '#dec082',
+                            400: '#d1a352',
+                            500: '#c58d33',
+                            600: '#b37429',
+                            700: '#915723',
+                        },
+                        obsidian: {
+                            800: '#1e2229',
+                            900: '#12151a',
+                            950: '#0b0d10',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi scrollbar halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c58d33;
+            border-radius: 4px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-obsidian-900 font-sans antialiased selection:bg-gold-200 selection:text-obsidian-900">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 w-full z-50 transition-all duration-300 glass-card border-b border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-obsidian-900 flex items-center justify-center border border-gold-400/50 shadow-sm group-hover:bg-gold-600 transition-colors duration-300">
+                        <span class="font-serif text-gold-300 group-hover:text-white text-xl font-bold italic">A</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-obsidian-900 block leading-none">Alkhair<span class="text-gold-600">.</span></span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-stone-500 font-medium">Premium Laundry</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-medium text-stone-600 hover:text-gold-600 transition-colors">Beranda</a>
+                    <a href="#layanan" class="text-sm font-medium text-stone-600 hover:text-gold-600 transition-colors">Layanan & Harga</a>
+                    <a href="#pesan" class="text-sm font-medium text-stone-600 hover:text-gold-600 transition-colors">Buat Pesanan</a>
+                    <a href="#keunggulan" class="text-sm font-medium text-stone-600 hover:text-gold-600 transition-colors">Keunggulan</a>
+                </nav>
+
+                <!-- CTA / Cart Indicator -->
+                <div class="flex items-center gap-3">
+                    <button onclick="scrollToOrder()" class="relative inline-flex items-center gap-2 bg-obsidian-900 hover:bg-gold-600 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="nav-cart-badge" class="bg-gold-500 text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden bg-obsidian-950 text-white">
+        <!-- Decorative Background Elements -->
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-0 -left-1/4 w-96 h-96 bg-gold-500 rounded-full mix-blend-screen filter blur-[120px]"></div>
+            <div class="absolute bottom-0 -right-1/4 w-96 h-96 bg-gold-700 rounded-full mix-blend-screen filter blur-[120px]"></div>
+        </div>
+        <div class="absolute inset-0 bg-[radial-gradient(#c58d33_1px,transparent_1px)] [background-size:32px_32px] opacity-10"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold-400/30 backdrop-blur-sm">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
+                        <span class="text-xs font-medium tracking-wider uppercase text-gold-200">Mulai dari Rp5.000 / kg</span>
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.15] tracking-tight">
+                        Perawatan <span class="italic text-gold-300">Eksklusif</span> untuk Pakaian, Sepatu & Tas Kesayangan Anda.
+                    </h1>
+                    <p class="text-stone-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Alkhair Laundry menghadirkan standar kebersihan tinggi dengan parfum premium dan penanganan profesional. Pilih langsung jenis cucian Anda dengan harga yang sangat bersahabat.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                        <a href="#layanan" class="inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-obsidian-950 font-semibold px-8 py-4 rounded-full transition-all duration-300 shadow-lg shadow-gold-500/20">
+                            Pilih Layanan Cucian
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#pesan" class="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-medium px-8 py-4 rounded-full transition-all duration-300">
+                            <i data-lucide="calculator" class="w-4 h-4 text-gold-400"></i>
+                            Cek Estimasi Harga
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Feature Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Highlight Harga</p>
+                                <h3 class="font-serif text-xl text-white mt-1">Alkhair Laundry</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-medium">Buka Setiap Hari</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-gold-300">
+                                        <i data-lucide="shirt" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-white text-sm">Cuci Kering Lipat</p>
+                                        <p class="text-xs text-stone-400">Reguler 2 Hari</p>
+                                    </div>
+                                </div>
+                                <span class="font-serif text-lg text-gold-300">Rp5.000<span class="text-xs font-sans text-stone-400">/kg</span></span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-gold-300">
+                                        <i data-lucide="wind" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-white text-sm">Cuci Setrika Wangi</p>
+                                        <p class="text-xs text-stone-400">Rapi & Siap Pakai</p>
+                                    </div>
+                                </div>
+                                <span class="font-serif text-lg text-gold-300">Rp7.000<span class="text-xs font-sans text-stone-400">/kg</span></span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-gold-300">
+                                        <i data-lucide="footprints" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-white text-sm">Cuci Sepatu & Tas</p>
+                                        <p class="text-xs text-stone-400">Deep Clean Treatment</p>
+                                    </div>
+                                </div>
+                                <span class="font-serif text-lg text-gold-300">Rp15.000<span class="text-xs font-sans text-stone-400">+</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Services & Interactive Selection Section -->
+    <section id="layanan" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Daftar Harga & Layanan</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-obsidian-900 mt-3 mb-4">Pilih Jenis Cucian Anda</h2>
+            <p class="text-stone-600 text-sm sm:text-base">Klik tombol <strong>+ Pilih</strong> pada layanan yang Anda inginkan untuk langsung memasukkannya ke dalam estimasi pesanan.</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
+            <button onclick="filterCategory('all')" class="filter-btn active px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-obsidian-900 text-white shadow-sm" data-cat="all">
+                Semua Layanan
+            </button>
+            <button onclick="filterCategory('kiloan')" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-stone-600 border border-stone-200 hover:border-gold-400" data-cat="kiloan">
+                Laundry Kiloan (5rb - 8rb)
+            </button>
+            <button onclick="filterCategory('spesial')" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-stone-600 border border-stone-200 hover:border-gold-400" data-cat="spesial">
+                Cuci Sepatu, Tas & Lainnya
+            </button>
+        </div>
+
+        <!-- Services Grid -->
+        <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+    </section>
+
+    <!-- Interactive Order / Checkout Builder -->
+    <section id="pesan" class="py-20 bg-stone-100 border-y border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Left: Cart Items -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/80">
+                    <div class="flex items-center justify-between border-b border-stone-100 pb-5 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gold-50 flex items-center justify-center text-gold-600">
+                                <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-obsidian-900">Rincian Cucian Anda</h3>
+                                <p class="text-xs text-stone-500">Sesuaikan jumlah kilogram atau unit di bawah ini</p>
+                            </div>
+                        </div>
+                        <button onclick="clearCart()" class="text-xs font-medium text-red-500 hover:text-red-700 transition-colors">
+                            Kosongkan
+                        </button>
+                    </div>
+
+                    <div id="cart-items-container" class="space-y-4">
+                        <!-- Empty State / Items -->
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs text-stone-500 uppercase tracking-wider font-semibold">Estimasi Total Harga</p>
+                            <p id="cart-total-price" class="font-serif text-3xl font-bold text-obsidian-900 mt-1">Rp0</p>
+                        </div>
+                        <p class="text-xs text-stone-500 max-w-xs sm:text-right">*Berat akhir cucian kiloan akan dikonfirmasi kembali saat penimbangan.</p>
+                    </div>
+                </div>
+
+                <!-- Right: Customer Form & WhatsApp Send -->
+                <div class="lg:col-span-5 bg-obsidian-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-gold-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
+                    
+                    <h3 class="font-serif text-2xl font-semibold mb-2 relative">Lengkapi Data Pesanan</h3>
+                    <p class="text-stone-400 text-sm mb-6 relative">Pesanan Anda akan langsung terhubung ke WhatsApp Admin Alkhair Laundry.</p>
+
+                    <form id="order-form" onsubmit="sendToWhatsApp(event)" class="space-y-4 relative">
+                        <div>
+                            <label class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Nama Lengkap</label>
+                            <input type="text" id="cust-name" required placeholder="Contoh: Budi Santoso" 
+                                class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-stone-400 focus:outline-none focus:border-gold-400 text-sm transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Nomor WhatsApp</label>
+                            <input type="tel" id="cust-phone" required placeholder="Contoh: 081234567890" 
+                                class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-stone-400 focus:outline-none focus:border-gold-400 text-sm transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Pilihan Aroma Parfum</label>
+                            <select id="cust-parfum" class="w-full px-4 py-3 rounded-xl bg-obsidian-800 border border-white/15 text-white focus:outline-none focus:border-gold-400 text-sm transition-colors">
+                                <option value="Sakura Blossom (Lembut & Segar)">Sakura Blossom (Lembut & Segar)</option>
+                                <option value="Ocean Luxury (Mewah & Tahan Lama)">Ocean Luxury (Mewah & Tahan Lama)</option>
+                                <option value="Vanilla Oud (Hangat & Elegan)">Vanilla Oud (Hangat & Elegan)</option>
+                                <option value="Tanpa Parfum (Hypoallergenic)">Tanpa Parfum (Hypoallergenic)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Metode Penyerahan</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="delivery" value="Antar-Jemput" checked class="peer sr-only">
+                                    <div class="text-center py-2.5 px-3 rounded-xl border border-white/15 bg-white/5 text-xs font-medium peer-checked:bg-gold-500 peer-checked:text-obsidian-950 peer-checked:border-gold-500 transition-all">
+                                        Antar-Jemput
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="delivery" value="Antar ke Outlet" class="peer sr-only">
+                                    <div class="text-center py-2.5 px-3 rounded-xl border border-white/15 bg-white/5 text-xs font-medium peer-checked:bg-gold-500 peer-checked:text-obsidian-950 peer-checked:border-gold-500 transition-all">
+                                        Antar ke Outlet
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Alamat / Catatan Tambahan</label>
+                            <textarea id="cust-address" rows="2" placeholder="Masukkan alamat lengkap atau catatan khusus (misal: noda membandel di kerah)..." 
+                                class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-stone-400 focus:outline-none focus:border-gold-400 text-sm transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full mt-2 inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-obsidian-950 font-bold py-4 rounded-xl transition-all duration-300 shadow-lg shadow-gold-500/20">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Pesan via WhatsApp
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="keunggulan" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-3xl bg-white border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-gold-50 text-gold-600 flex items-center justify-center mb-6">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <h4 class="font-serif text-xl font-semibold text-obsidian-900 mb-2">1 Mesin 1 Pelanggan</h4>
+                <p class="text-sm text-stone-600 leading-relaxed">Kami menjamin higienitas penuh dengan tidak mencampur pakaian Anda dengan milik pelanggan lain.</p>
+            </div>
+            <div class="p-8 rounded-3xl bg-white border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-gold-50 text-gold-600 flex items-center justify-center mb-6">
+                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                </div>
+                <h4 class="font-serif text-xl font-semibold text-obsidian-900 mb-2">Perawatan Sepatu & Tas</h4>
+                <p class="text-sm text-stone-600 leading-relaxed">Menggunakan sabun khusus (*cleaner* aman) dan sikat lembut agar bahan kulit, kanvas, maupun suede tetap awet.</p>
+            </div>
+            <div class="p-8 rounded-3xl bg-white border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-gold-50 text-gold-600 flex items-center justify-center mb-6">
+                    <i data-lucide="clock" class="w-6 h-6"></i>
+                </div>
+                <h4 class="font-serif text-xl font-semibold text-obsidian-900 mb-2">Tepat Waktu & Wangi</h4>
+                <p class="text-sm text-stone-600 leading-relaxed">Pilihan parfum premium yang tahan lama membuat pakaian Anda segar dan siap digunakan kapan saja.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian-950 text-stone-400 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <span class="font-serif text-2xl font-semibold text-white">Alkhair<span class="text-gold-500">.</span> Laundry</span>
+                <p class="text-xs text-stone-500 mt-1">Bersih, Rapi, Wangi & Elegan — Mulai Rp5.000/kg.</p>
+            </div>
+            <div class="flex items-center gap-6 text-xs">
+                <a href="#beranda" class="hover:text-gold-400 transition-colors">Beranda</a>
+                <a href="#layanan" class="hover:text-gold-400 transition-colors">Layanan</a>
+                <a href="#pesan" class="hover:text-gold-400 transition-colors">Pesan Sekarang</a>
+            </div>
+            <p class="text-xs text-stone-500">&copy; 2026 Alkhair Laundry. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-obsidian-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-gold-500/40 flex items-center gap-3">
+            <i data-lucide="check-circle" class="w-5 h-5 text-gold-400"></i>
+            <span id="toast-message" class="text-sm font-medium">Layanan ditambahkan</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Layanan Alkhair Laundry
+        // Nomor WhatsApp usaha (format internasional: 628xxx)
+        const ADMIN_WHATSAPP = "6283188983364"; 
+
+        const services = [
+            // Kategori Kiloan (5rb - 8rb)
+            {
+                id: 'cuci-kering',
+                category: 'kiloan',
+                name: 'Cuci Kering Lipat',
+                price: 5000,
+                unit: 'kg',
+                est: '2 Hari',
+                desc: 'Dicuci bersih, dikeringkan sempurna, dan dilipat rapi siap masuk lemari.',
+                icon: 'shirt'
+            },
+            {
+                id: 'setrika-saja',
+                category: 'kiloan',
+                name: 'Setrika Wangi Saja',
+                price: 5000,
+                unit: 'kg',
+                est: '1-2 Hari',
+                desc: 'Pakaian yang sudah dicuci dari rumah, kami setrika uap rapi dan beri parfum.',
+                icon: 'sparkles'
+            },
+            {
+                id: 'cuci-setrika-reg',
+                category: 'kiloan',
+                name: 'Cuci Setrika Reguler',
+                price: 7000,
+                unit: 'kg',
+                est: '2 Hari',
+                desc: 'Layanan paling favorit. Bersih, wangi tahan lama, dan disetrika licin.',
+                icon: 'wind',
+                popular: true
+            },
+            {
+                id: 'cuci-setrika-exp',
+                category: 'kiloan',
+                name: 'Cuci Setrika Express',
+                price: 8000,
+                unit: 'kg',
+                est: '1 Hari',
+                desc: 'Prioritas pengerjaan lebih cepat selesai keesokan harinya dengan hasil rapi.',
+                icon: 'zap'
+            },
+            // Kategori Spesial (Sepatu, Tas, dll)
+            {
+                id: 'cuci-sepatu',
+                category: 'spesial',
+                name: 'Cuci Sepatu (Deep Clean)',
+                price: 20000,
+                unit: 'pasang',
+                est: '2-3 Hari',
+                desc: 'Pembersihan menyeluruh bagian upper, midsole, outsole, dan tali sepatu.',
+                icon: 'footprints',
+                popular: true
+            },
+            {
+                id: 'cuci-tas',
+                category: 'spesial',
+                name: 'Cuci Tas / Ransel',
+                price: 25000,
+                unit: 'pcs',
+                est: '2-3 Hari',
+                desc: 'Perawatan khusus tas ransel, totebag, atau selempang agar bebas kusam & bau.',
+                icon: 'briefcase'
+            },
+            {
+                id: 'cuci-topi',
+                category: 'spesial',
+                name: 'Cuci Topi / Cap',
+                price: 15000,
+                unit: 'pcs',
+                est: '2 Hari',
+                desc: 'Membersihkan noda keringat dan debu tanpa merusak bentuk topi kesayangan.',
+                icon: 'crown'
+            },
+            {
+                id: 'cuci-bedcover',
+                category: 'spesial',
+                name: 'Cuci Bedcover / Selimut',
+                price: 25000,
+                unit: 'pcs',
+                est: '2-3 Hari',
+                desc: 'Dicuci dengan mesin kapasitas besar agar bersih merata, empuk, dan bebas tungau.',
+                icon: 'bed-double'
+            },
+            {
+                id: 'cuci-boneka',
+                category: 'spesial',
+                name: 'Cuci Boneka / Bantal',
+                price: 15000,
+                unit: 'pcs',
+                est: '2 Hari',
+                desc: 'Pencucian higienis dengan deterjen lembut yang aman untuk anak-anak.',
+                icon: 'smile'
+            }
+        ];
+
+        // State Keranjang Belanja
+        let cart = {};
+        let currentFilter = 'all';
+
+        // Format Rupiah
+        function formatRupiah(angka) {
+            return 'Rp' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        // Tampilkan Notifikasi Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2500);
+        }
+
+        // Render Daftar Layanan
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            const filtered = currentFilter === 'all' 
+                ? services 
+                : services.filter(s => s.category === currentFilter);
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="group relative bg-white rounded-3xl p-6 border ${item.popular ? 'border-gold-400 shadow-md' : 'border-stone-200/80 shadow-sm'} hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    ${item.popular ? `<span class="absolute -top-3 right-6 bg-gold-500 text-obsidian-950 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">Favorit</span>` : ''}
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-stone-100 group-hover:bg-obsidian-900 text-obsidian-900 group-hover:text-gold-400 flex items-center justify-center transition-colors duration-300">
+                                <i data-lucide="${item.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-medium text-stone-500 bg-stone-100 px-3 py-1 rounded-full">Est. ${item.est}</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-obsidian-900 mb-2">${item.name}</h3>
+                        <p class="text-sm text-stone-500 leading-relaxed mb-6">${item.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-stone-100">
+                        <div>
+                            <span class="font-serif text-2xl font-bold text-obsidian-900">${formatRupiah(item.price)}</span>
+                            <span class="text-xs text-stone-500">/ ${item.unit}</span>
+                        </div>
+                        <button onclick="addToCart('${item.id}')" class="inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-gold-600 text-white text-sm font-medium px-4 py-2.5 rounded-full transition-colors">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Pilih
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Filter Kategori
+        function filterCategory(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'filter-btn active px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-obsidian-900 text-white shadow-sm';
+                } else {
+                    btn.className = 'filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-stone-600 border border-stone-200 hover:border-gold-400';
+                }
+            });
+            renderServices();
+        }
+
+        // Tambah ke Keranjang
+        function addToCart(id) {
+            if (cart[id]) {
+                cart[id] += 1;
+            } else {
+                cart[id] = 1;
+            }
+            const item = services.find(s => s.id === id);
+            renderCart();
+            showToast(`${item.name} ditambahkan`);
+        }
+
+        // Ubah Jumlah Item
+        function updateQty(id, delta) {
+            if (!cart[id]) return;
+            cart[id] += delta;
+            if (cart[id] <= 0) {
+                delete cart[id];
+            }
+            renderCart();
+        }
+
+        // Kosongkan Keranjang
+        function clearCart() {
+            cart = {};
+            renderCart();
+        }
+
+        // Render Keranjang
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('nav-cart-badge');
+            const totalPriceEl = document.getElementById('cart-total-price');
+
+            const itemIds = Object.keys(cart);
+            let totalItems = 0;
+            let totalPrice = 0;
+
+            if (itemIds.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 border-2 border-dashed border-stone-200 rounded-2xl">
+                        <i data-lucide="shopping-basket" class="w-10 h-10 text-stone-300 mx-auto mb-3"></i>
+                        <p class="text-sm font-medium text-stone-600">Belum ada layanan yang dipilih</p>
+                        <p class="text-xs text-stone-400 mt-1">Silakan pilih jenis cucian di bagian atas terlebih dahulu.</p>
+                    </div>
+                `;
+                badge.textContent = '0';
+                totalPriceEl.textContent = 'Rp0';
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = itemIds.map(id => {
+                const item = services.find(s => s.id === id);
+                const qty = cart[id];
+                const subtotal = item.price * qty;
+                totalItems += qty;
+                totalPrice += subtotal;
+
+                return `
+                    <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-200/60">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-medium text-obsidian-900 text-sm truncate">${item.name}</h4>
+                            <p class="text-xs text-stone-500 mt-0.5">${formatRupiah(item.price)} / ${item.unit}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-stone-200 rounded-full p-1">
+                            <button onclick="updateQty('${id}', -1)" class="w-7 h-7 rounded-full flex items-center justify-center text-stone-600 hover:bg-stone-100 transition-colors">
+                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span class="text-sm font-semibold w-8 text-center text-obsidian-900">${qty}</span>
+                            <button onclick="updateQty('${id}', 1)" class="w-7 h-7 rounded-full flex items-center justify-center text-stone-600 hover:bg-stone-100 transition-colors">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                        <div class="text-right min-w-[80px]">
+                            <p class="font-semibold text-obsidian-900 text-sm">${formatRupiah(subtotal)}</p>
+                            <p class="text-[10px] text-stone-400">${qty} ${item.unit}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            badge.textContent = totalItems;
+            totalPriceEl.textContent = formatRupiah(totalPrice);
+            lucide.createIcons();
+        }
+
+        // Scroll ke bagian pesanan
+        function scrollToOrder() {
+            document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Kirim Pesanan ke WhatsApp
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            const itemIds = Object.keys(cart);
+            if (itemIds.length === 0) {
+                showToast('Pilih minimal 1 layanan cucian dulu ya!');
+                document.getElementById('layanan').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const parfum = document.getElementById('cust-parfum').value;
+            const delivery = document.querySelector('input[name="delivery"]:checked').value;
+            const address = document.getElementById('cust-address').value.trim() || '-';
+
+            let orderText = `*PESANAN BARU - ALKHAIR LAUNDRY*\n`;
+            orderText += `----------------------------------\n`;
+            orderText += `Nama: ${name}\n`;
+            orderText += `No. WA: ${phone}\n`;
+            orderText += `Metode: ${delivery}\n`;
+            orderText += `Parfum: ${parfum}\n`;
+            orderText += `Alamat/Catatan: ${address}\n\n`;
+            orderText += `*Rincian Layanan:*\n`;
+
+            let total = 0;
+            itemIds.forEach(id => {
+                const item = services.find(s => s.id === id);
+                const qty = cart[id];
+                const sub = item.price * qty;
+                total += sub;
+                orderText += `- ${item.name} (${qty} ${item.unit}) = ${formatRupiah(sub)}\n`;
+            });
+
+            orderText += `\n*Estimasi Total: ${formatRupiah(total)}*\n`;
+            orderText += `----------------------------------\n`;
+            orderText += `Mohon dikonfirmasi ya admin, terima kasih!`;
+
+            const url = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(orderText)}`;
+            window.open(url, '_blank');
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            renderServices();
+            renderCart();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
